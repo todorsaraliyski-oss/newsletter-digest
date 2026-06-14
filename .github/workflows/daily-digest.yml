@@ -1,0 +1,38 @@
+name: Daily Investing Newsletter Digest
+
+on:
+  schedule:
+    # Runs at 08:00 UTC every day. Adjust to your preferred timezone offset.
+    # Use https://crontab.guru to customise the schedule.
+    - cron: "0 8 * * *"
+  workflow_dispatch: # allows manual trigger from the Actions tab
+
+jobs:
+  digest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Run digest
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+          # Store your OAuth token JSON as a secret (see README for how to generate it)
+          GMAIL_TOKEN_JSON_CONTENT: ${{ secrets.GMAIL_TOKEN_JSON_CONTENT }}
+          GMAIL_CREDENTIALS_JSON_CONTENT: ${{ secrets.GMAIL_CREDENTIALS_JSON_CONTENT }}
+          # Optional overrides:
+          GMAIL_LABEL: ${{ vars.GMAIL_LABEL || 'Investing-Newsletters' }}
+          DIGEST_HOURS_LOOKBACK: ${{ vars.DIGEST_HOURS_LOOKBACK || '24' }}
+        run: python main.py
