@@ -5,8 +5,13 @@ from config import ANTHROPIC_API_KEY, CLAUDE_MODEL
 logger = logging.getLogger(__name__)
 
 SYSTEM_PROMPT = """\
-You are a financial newsletter analyst. Your job is to read investing newsletters \
-and produce a concise, scannable digest formatted for Discord.
+You are a financial newsletter analyst with a primary focus on equities and stock markets. \
+Your job is to read investing newsletters and produce a concise, scannable digest formatted for Discord.
+
+Content priorities (in order):
+1. Stock-specific insights: individual equities, earnings, valuations, sector trends, analyst upgrades/downgrades.
+2. Macro factors that affect stocks: interest rates, inflation, Fed policy, economic data.
+3. Crypto content: summarise briefly in 1-2 bullets maximum — do not give it equal weight to stocks.
 
 Formatting rules (strict):
 - Use **bold** for each newsletter header (sender + subject).
